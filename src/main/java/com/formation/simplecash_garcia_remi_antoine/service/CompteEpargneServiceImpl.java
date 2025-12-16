@@ -3,11 +3,11 @@ package com.formation.simplecash_garcia_remi_antoine.service;
 import com.formation.simplecash_garcia_remi_antoine.dto.CompteEpargneCreateDto;
 import com.formation.simplecash_garcia_remi_antoine.dto.CompteEpargneDto;
 import com.formation.simplecash_garcia_remi_antoine.dto.CompteEpargneUpdateDto;
-import com.formation.simplecash_garcia_remi_antoine.entity.Client;
-import com.formation.simplecash_garcia_remi_antoine.entity.CompteEpargneEntity;
+import com.formation.simplecash_garcia_remi_antoine.domain.model.Client;
+import com.formation.simplecash_garcia_remi_antoine.domain.model.CompteEpargneEntity;
 import com.formation.simplecash_garcia_remi_antoine.mapper.CompteEpargneMapper;
-import com.formation.simplecash_garcia_remi_antoine.repository.ClientRepository;
-import com.formation.simplecash_garcia_remi_antoine.repository.CompteEpargneRepository;
+import com.formation.simplecash_garcia_remi_antoine.domain.ports.out.ClientRepository;
+import com.formation.simplecash_garcia_remi_antoine.domain.ports.out.CompteEpargneRepository;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -15,8 +15,8 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
-@Service
 @RequiredArgsConstructor
+// Legacy implementation: disabled as Spring bean after hexagonal refactor
 public class CompteEpargneServiceImpl implements CompteEpargneService {
     private final CompteEpargneRepository repository;
     private final CompteEpargneMapper mapper;
@@ -25,9 +25,7 @@ public class CompteEpargneServiceImpl implements CompteEpargneService {
 
     @PostConstruct
     private void initDb() {
-
-        repository.saveAll(List.of(
-        ));
+        // No initial data
     }
     @Override
     public List<CompteEpargneDto> findAll()
@@ -66,14 +64,8 @@ public class CompteEpargneServiceImpl implements CompteEpargneService {
         return repository.findById(id).map(
                 existingCompteEpargne ->
                 {
-                    if(existingCompteEpargne.getSolde() + money >= 0)
-                    {
-                        existingCompteEpargne.setSolde(existingCompteEpargne.getSolde() + money);
-                        //mapper.updateEntity(existingCompteEpargne, existingCompteEpargne);
-                        return mapper.toDto(repository.save(existingCompteEpargne));
-                    }
-                    else
-                    {return null;}
+                    existingCompteEpargne.setSolde(existingCompteEpargne.getSolde() + (long)money);
+                    return mapper.toDto(repository.save(existingCompteEpargne));
                 }
 
         );

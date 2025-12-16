@@ -11,9 +11,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@RestController
-@RequestMapping("Client")
 @RequiredArgsConstructor
+// Legacy controller: disabled after hexagonal refactor
+//@RestController
 public class ClientController {
     private final ClientService clientService;
     @GetMapping

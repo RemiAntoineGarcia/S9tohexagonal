@@ -3,7 +3,7 @@ package com.formation.simplecash_garcia_remi_antoine.mapper;
 import com.formation.simplecash_garcia_remi_antoine.dto.ClientCreateDto;
 import com.formation.simplecash_garcia_remi_antoine.dto.ClientDataDto;
 import com.formation.simplecash_garcia_remi_antoine.dto.ClientUpdateDto;
-import com.formation.simplecash_garcia_remi_antoine.entity.Client;
+import com.formation.simplecash_garcia_remi_antoine.domain.model.Client;
 import org.mapstruct.*;
 
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.ERROR)

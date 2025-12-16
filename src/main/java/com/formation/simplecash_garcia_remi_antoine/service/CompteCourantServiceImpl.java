@@ -3,11 +3,11 @@ package com.formation.simplecash_garcia_remi_antoine.service;
 import com.formation.simplecash_garcia_remi_antoine.dto.CompteCourantCreateDto;
 import com.formation.simplecash_garcia_remi_antoine.dto.CompteCourantDto;
 import com.formation.simplecash_garcia_remi_antoine.dto.CompteCourantUpdateDto;
-import com.formation.simplecash_garcia_remi_antoine.entity.Client;
-import com.formation.simplecash_garcia_remi_antoine.entity.CompteCourantEntity;
+import com.formation.simplecash_garcia_remi_antoine.domain.model.Client;
+import com.formation.simplecash_garcia_remi_antoine.domain.model.CompteCourantEntity;
 import com.formation.simplecash_garcia_remi_antoine.mapper.CompteCourantMapper;
-import com.formation.simplecash_garcia_remi_antoine.repository.ClientRepository;
-import com.formation.simplecash_garcia_remi_antoine.repository.CompteCourantRepository;
+import com.formation.simplecash_garcia_remi_antoine.domain.ports.out.ClientRepository;
+import com.formation.simplecash_garcia_remi_antoine.domain.ports.out.CompteCourantRepository;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -15,8 +15,8 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
-@Service
 @RequiredArgsConstructor
+// Legacy implementation: disabled as Spring bean after hexagonal refactor
 public class CompteCourantServiceImpl implements CompteCourantService {
     private final CompteCourantRepository repository;
     private final CompteCourantMapper mapper;
@@ -24,9 +24,7 @@ public class CompteCourantServiceImpl implements CompteCourantService {
 
     @PostConstruct
     private void initDb() {
-
-        repository.saveAll(List.of(
-        ));
+        // No initial data
     }
     @Override
     public List<CompteCourantDto> findAll()
@@ -64,10 +62,9 @@ public class CompteCourantServiceImpl implements CompteCourantService {
         return repository.findById(id).map(
                 existingCompteCourant ->
                 {
-                    if(existingCompteCourant.getSolde() + money >= existingCompteCourant.getDecouverMax())
+                    if(existingCompteCourant.getSolde() + (long)money >= existingCompteCourant.getDecouvert())
                     {
-                        existingCompteCourant.setSolde(existingCompteCourant.getSolde() + money);
-                        //mapper.updateEntity(existingCompteCourant, existingCompteCourant);
+                        existingCompteCourant.setSolde(existingCompteCourant.getSolde() + (long)money);
                         return mapper.toDto(repository.save(existingCompteCourant));
                     }
                     else

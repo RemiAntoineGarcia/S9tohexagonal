@@ -1,9 +1,9 @@
-package com.formation.simplecash_garcia_remi_antoine.entity;
+package com.formation.simplecash_garcia_remi_antoine.domain.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
-import jakarta.validation.constraints.Max;
+import jakarta.persistence.ManyToOne;
 import lombok.*;
 
 @Entity
@@ -14,12 +14,10 @@ public class CompteCourantEntity {
     @Id
     @GeneratedValue
     private Long id;
-    @Setter
-    @Getter
-    private double solde;
-    private String CreatedDate;
-    @Getter
-    @Max(0)
-    private double decouverMax = -1000;
 
+    @ManyToOne
+    private Client client;
+
+    private long Solde;
+    private long Decouvert;
 }

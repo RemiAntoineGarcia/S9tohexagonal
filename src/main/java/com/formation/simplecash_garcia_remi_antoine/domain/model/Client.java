@@ -1,4 +1,4 @@
-package com.formation.simplecash_garcia_remi_antoine.entity;
+package com.formation.simplecash_garcia_remi_antoine.domain.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
